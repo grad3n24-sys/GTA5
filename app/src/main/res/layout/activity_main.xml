@@ -1,86 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1017"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:background="#090B10"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btnModeStory"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="СЮЖЕТ"
-            android:textAllCaps="true" />
-
-        <Space
-            android:layout_width="10dp"
-            android:layout_height="1dp" />
-
-        <Button
-            android:id="@+id/btnModeOnline"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="ОНЛАЙН"
-            android:textAllCaps="true" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_weight="1"
-        android:background="#171C28"
-        android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:padding="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Верхняя панель: СЮЖЕТ / ОНЛАЙН + статус папки -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="GRAND THEFT AUTO V"
-            android:textColor="#F5B942"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Первый вход: выберите папку GTA 5"
-            android:textColor="#F4F6FA"
-            android:textSize="14sp" />
+            <Button
+                android:id="@+id/btnModeStory"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:backgroundTint="#F5B942"
+                android:text="СЮЖЕТ"
+                android:textColor="#090B10"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvPath"
-            android:layout_width="wrap_content"
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btnModeOnline"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1E2536"
+                android:text="ОНЛАЙН"
+                android:textColor="#9AA4B8"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Главная карточка GTA V -->
+        <LinearLayout
+            android:id="@+id/heroCard"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:ellipsize="middle"
-            android:singleLine="true"
-            android:text="Путь не выбран"
-            android:textColor="#939DB0"
-            android:textSize="12sp" />
+            android:layout_marginTop="14dp"
+            android:background="#151B28"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="64dp"
+                    android:layout_height="82dp"
+                    android:background="#0D111A"
+                    android:gravity="center"
+                    android:text="GTA\nV"
+                    android:textColor="#F5B942"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGameTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GRAND THEFT AUTO V"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Первый вход: выберите папку GTA 5"
+                        android:textColor="#F5B942"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPath"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="middle"
+                        android:singleLine="true"
+                        android:text="Папка не выбрана"
+                        android:textColor="#8E99AD"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Главная кнопка: НАЙТИ ПАПКУ / ИГРАТЬ -->
+            <Button
+                android:id="@+id/btnMain"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#F5B942"
+                android:text="НАЙТИ ПАПКУ"
+                android:textColor="#090B10"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- Кнопка смены папки -->
+            <Button
+                android:id="@+id/btnChangeFolder"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#20283B"
+                android:text="СМЕНИТЬ ПАПКУ GTA 5"
+                android:textColor="#DCE3F0"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Блок установщика и списка модов -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#151B28"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="МОДЫ И УСТАНОВЩИК"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvModsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 установлено"
+                    android:textColor="#8E99AD"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnInstallMod"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#2563EB"
+                android:text="+ УСТАНОВИТЬ МОД"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvModsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="#0D111A"
+                android:padding="12dp"
+                android:text="Моды пока не установлены. Нажмите «+ УСТАНОВИТЬ МОД», чтобы добавить файл мода."
+                android:textColor="#9AA4B8"
+                android:textSize="12sp" />
+        </LinearLayout>
+
     </LinearLayout>
+</ScrollView>
 
-    <Button
-        android:id="@+id/btnMain"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="#F5B942"
-        android:text="НАЙТИ ПАПКУ"
-        android:textColor="#0D1017"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-</LinearLayout>

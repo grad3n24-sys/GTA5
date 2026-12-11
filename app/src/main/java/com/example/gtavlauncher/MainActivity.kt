@@ -99,6 +99,7 @@ class MainActivity : AppCompatActivity() {
         btnMain.setOnClickListener {
             val savedUri = prefs.getString("gta5_folder_uri", null)
             if (savedUri.isNullOrEmpty()) {
+                Toast.makeText(this, "Сначала выберите папку игры", Toast.LENGTH_SHORT).show()
                 folderPicker.launch(null)
             } else {
                 launchGame(savedUri, currentMode)
@@ -202,11 +203,34 @@ class MainActivity : AppCompatActivity() {
 
     private fun launchGame(folderUri: String, mode: String) {
         val label = prefs.getString("gta5_folder_label", null) ?: folderUri
-        Toast.makeText(
-            this,
-            "Запуск [$mode] из папки: $label",
-            Toast.LENGTH_LONG
-        ).show()
+        val modeRu = if (mode == "online") "ОНЛАЙН" else "СЮЖЕТ"
+
+        tvStatus.text = "Запуск ($modeRu)..."
+        tvStatus.setTextColor(Color.parseColor("#38D996"))
+
+        try {
+            val viewIntent = Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse(folderUri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            if (viewIntent.resolveActivity(packageManager) != null) {
+                startActivity(viewIntent)
+            } else {
+                Toast.makeText(
+                    this,
+                    "Режим: $modeRu | Папка готова: $label",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        } catch (_: Exception) {
+            Toast.makeText(
+                this,
+                "Режим: $modeRu | Путь: $label",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 }
 
+
+        

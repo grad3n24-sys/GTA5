@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#090A0D"
+    android:background="#0A0B0E"
     android:fillViewport="true">
 
     <LinearLayout
@@ -14,7 +14,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#14161C"
+            android:background="#151820"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="12dp"
@@ -24,7 +24,7 @@
                 android:id="@+id/ivAvatar"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
-                android:background="#222631"
+                android:background="#222632"
                 android:contentDescription="GTA V Avatar"
                 android:scaleType="centerCrop" />
 
@@ -36,13 +36,8 @@
                 android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvGameTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="GRAND THEFT AUTO V"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
+                    android:id="@+id/tv
+
 
 
                 

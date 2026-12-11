@@ -76,4 +76,137 @@ class MainActivity : AppCompatActivity() {
         tvStatus = findViewById(R.id.tvStatus)
         tvPath = findViewById(R.id.tvPath)
         tvModsCount = findViewById(R.id.tvModsCount)
-        tvModsList = findViewById(
+        tvModsList = findViewById(R.id.tvModsList)
+
+        btnModeStory.setOnClickListener {
+            currentMode = "story"
+            updateUi()
+        }
+
+        btnModeOnline.setOnClickListener {
+            currentMode = "online"
+            updateUi()
+        }
+
+        btnChangeFolder.setOnClickListener {
+            folderPicker.launch(null)
+        }
+
+        btnInstallMod.setOnClickListener {
+            modFilePicker.launch(arrayOf("*/*"))
+        }
+
+        btnMain.setOnClickListener {
+            val savedUri = prefs.getString("gta5_folder_uri", null)
+            if (savedUri.isNullOrEmpty()) {
+                folderPicker.launch(null)
+            } else {
+                launchGame(savedUri, currentMode)
+            }
+        }
+
+        updateUi()
+    }
+
+    private fun resolveFolderLabel(uri: Uri): String {
+        val decoded = Uri.decode(uri.lastPathSegment ?: "")
+        if (decoded.isNotBlank()) {
+            return decoded.substringAfterLast(':')
+        }
+        return uri.toString()
+    }
+
+    private fun queryDisplayName(uri: Uri): String {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { cursor ->
+                val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0 && cursor.moveToFirst()) {
+                    val name = cursor.getString(idx)
+                    if (!name.isNullOrBlank()) return name
+                }
+            }
+        return "mod_${System.currentTimeMillis()}"
+    }
+
+    private fun installModFromUri(modUri: Uri) {
+        val modName = queryDisplayName(modUri)
+        try {
+            val modsDir = File(filesDir, "mods").apply { mkdirs() }
+            val outFile = File(modsDir, modName)
+            contentResolver.openInputStream(modUri)?.use { input ->
+                FileOutputStream(outFile).use { output ->
+                    input.copyTo(output)
+                }
+            }
+
+            val existing = prefs.getStringSet("installed_mods", emptySet())?.toMutableSet() ?: mutableSetOf()
+            existing.add("$modName — ${outFile.absolutePath}")
+            prefs.edit().putStringSet("installed_mods", existing).apply()
+
+            updateModsUi()
+            Toast.makeText(this, "Мод установлен: $modName", Toast.LENGTH_LONG).show()
+        } catch (e: Exception) {
+            Toast.makeText(this, "Ошибка установки мода: ${e.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun updateModsUi() {
+        val mods = prefs.getStringSet("installed_mods", emptySet())?.toList()?.sorted() ?: emptyList()
+        tvModsCount.text = "${mods.size} установлено"
+        if (mods.isEmpty()) {
+            tvModsList.text = "Моды пока не установлены. Нажмите «+ УСТАНОВИТЬ МОД», чтобы добавить файл мода."
+        } else {
+            tvModsList.text = mods.joinToString("\n") { "• $it" }
+        }
+    }
+
+    private fun updateUi() {
+        val savedUri = prefs.getString("gta5_folder_uri", null)
+        val folderLabel = prefs.getString("gta5_folder_label", null) ?: savedUri.orEmpty()
+        val isOnline = currentMode == "online"
+
+        if (isOnline) {
+            tvGameTitle.text = "GRAND THEFT AUTO ONLINE"
+            btnModeOnline.setBackgroundColor(Color.parseColor("#38D996"))
+            btnModeOnline.setTextColor(Color.parseColor("#090B10"))
+            btnModeStory.setBackgroundColor(Color.parseColor("#1E2536"))
+            btnModeStory.setTextColor(Color.parseColor("#9AA4B8"))
+        } else {
+            tvGameTitle.text = "GRAND THEFT AUTO V"
+            btnModeStory.setBackgroundColor(Color.parseColor("#F5B942"))
+            btnModeStory.setTextColor(Color.parseColor("#090B10"))
+            btnModeOnline.setBackgroundColor(Color.parseColor("#1E2536"))
+            btnModeOnline.setTextColor(Color.parseColor("#9AA4B8"))
+        }
+
+        val modeLabel = if (isOnline) "ОНЛАЙН" else "СЮЖЕТ"
+
+        if (savedUri.isNullOrEmpty()) {
+            btnMain.text = "НАЙТИ ПАПКУ"
+            btnMain.setBackgroundColor(Color.parseColor("#F5B942"))
+            btnMain.setTextColor(Color.parseColor("#090B10"))
+            tvStatus.text = "Первый вход: выберите папку GTA 5 ($modeLabel)"
+            tvStatus.setTextColor(Color.parseColor("#F5B942"))
+            tvPath.text = "Папка не выбрана"
+        } else {
+            btnMain.text = "ИГРАТЬ"
+            btnMain.setBackgroundColor(Color.parseColor(if (isOnline) "#38D996" else "#FFFFFF"))
+            btnMain.setTextColor(Color.parseColor("#090B10"))
+            tvStatus.text = "Игра готова ($modeLabel)"
+            tvStatus.setTextColor(Color.parseColor("#38D996"))
+            tvPath.text = "Папка: $folderLabel"
+        }
+
+        updateModsUi()
+    }
+
+    private fun launchGame(folderUri: String, mode: String) {
+        val label = prefs.getString("gta5_folder_label", null) ?: folderUri
+        Toast.makeText(
+            this,
+            "Запуск [$mode] из папки: $label",
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+

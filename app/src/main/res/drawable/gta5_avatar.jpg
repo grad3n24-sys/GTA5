@@ -1,0 +1,8 @@
+<ImageView
+    android:id="@+id/ivAvatar"
+    android:layout_width="72dp"
+    android:layout_height="72dp"
+    android:background="#1C2336"
+    android:contentDescription="GTA V Avatar"
+    android:scaleType="centerCrop"
+    android:src="@drawable/gta5_avatar" />
